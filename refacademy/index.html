@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#0a0a0c">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>RefAcademy — Aprueba tu examen de árbitro de fútbol</title>
@@ -13,23 +13,26 @@
 <meta property="og:title" content="RefAcademy — Aprueba tu examen de árbitro de fútbol">
 <meta property="og:description" content="1.100+ preguntas por las 17 Reglas del IFAB, entrenos con GPS y rankings con tus compañeros. Gratis en iOS y Android.">
 <meta property="og:url" content="https://ebregis.com/refacademy/">
+<meta property="og:image" content="https://ebregis.com/refacademy/og.jpg">
+<link rel="icon" type="image/png" href="logo-mark.png">
 <style>
   :root{
-    --fondo:#0d0d0f;
-    --fondo-2:#121214;
-    --superficie:#1a1a1d;
-    --tarjeta:#202024;
-    --borde:#2e2e33;
-    --borde-2:#3a3a40;
+    --fondo:#0a0a0c;
+    --fondo-2:#101013;
+    --superficie:#161619;
+    --tarjeta:#1d1d21;
+    --borde:#2a2a30;
+    --borde-2:#3a3a42;
     --oro:#F5C400;
-    --oro-apagado:#d9ae00;
-    --blanco:#f5f5f7;
-    --gris:#8a8a90;
-    --gris-claro:#c3c3c9;
+    --oro-2:#ffd835;
+    --oro-apagado:#caa300;
+    --blanco:#f6f6f8;
+    --gris:#88888f;
+    --gris-claro:#c6c6cd;
     --verde:#34c759;
     --rojo:#ff453a;
     --radio:18px;
-    --wrap:1120px;
+    --wrap:1140px;
     --gutter:24px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -47,39 +50,63 @@
   :focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
 
   /* NAV */
-  header{position:sticky;top:0;z-index:60;background:rgba(13,13,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borde)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.4px}
-  .logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--oro),var(--oro-apagado));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,196,0,.3)}
-  .logo .mark svg{width:19px;height:19px;display:block}
-  .logo b{font-weight:800}
+  header{position:sticky;top:0;z-index:60;background:rgba(10,10,12,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--borde)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px}
+  .logo img{width:34px;height:34px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(245,196,0,.3))}
   .logo .oro{color:var(--oro)}
   .nav-links{display:flex;gap:30px;align-items:center}
   .nav-links a{color:var(--gris-claro);font-size:15px;font-weight:500;position:relative;padding:4px 0}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--oro);transition:width .25s ease}
   .nav-links a:hover{color:var(--blanco)}
   .nav-links a:hover::after{width:100%}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,var(--oro),var(--oro-apagado));color:#111;font-weight:700;padding:11px 20px;border-radius:12px;font-size:15px;border:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 6px 18px rgba(245,196,0,.22)}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(245,196,0,.32)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,var(--oro-2),var(--oro-apagado));color:#111;font-weight:800;padding:11px 20px;border-radius:12px;font-size:15px;border:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 6px 18px rgba(245,196,0,.25)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,196,0,.38)}
   .btn:active{transform:translateY(0)}
   @media(max-width:800px){.nav-links{display:none}}
 
   /* STORE BUTTONS */
   .stores{display:flex;gap:14px;flex-wrap:wrap}
-  .store{display:flex;align-items:center;gap:11px;background:#000;border:1px solid var(--borde-2);border-radius:14px;padding:12px 20px;transition:transform .15s ease,border-color .2s ease}
-  .store:hover{transform:translateY(-2px);border-color:var(--oro)}
+  .store{display:flex;align-items:center;gap:11px;background:#000;border:1px solid var(--borde-2);border-radius:14px;padding:12px 20px;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease}
+  .store:hover{transform:translateY(-2px);border-color:var(--oro);box-shadow:0 10px 26px rgba(0,0,0,.5)}
   .store svg{width:26px;height:26px;fill:#fff;flex-shrink:0}
   .store .s-txt{text-align:left;line-height:1.15}
   .store .s-txt small{display:block;font-size:11px;color:var(--gris)}
   .store .s-txt b{font-size:16px;font-weight:600}
 
   /* HERO */
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--borde)}
-  .hero::before{content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:820px;height:820px;max-width:140%;background:radial-gradient(circle,rgba(245,196,0,.13),transparent 62%);pointer-events:none}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-top:72px;padding-bottom:72px;min-height:calc(100vh - 66px)}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--tarjeta);border:1px solid var(--borde-2);color:var(--oro);font-size:13px;font-weight:600;padding:7px 15px;border-radius:30px;margin-bottom:24px}
-  .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.06;letter-spacing:-1.6px;margin-bottom:20px}
-  .hero h1 .oro{color:var(--oro)}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--borde);background:
+    radial-gradient(900px 520px at 72% 18%, rgba(245,196,0,.16), transparent 60%),
+    radial-gradient(700px 500px at 12% 90%, rgba(245,196,0,.06), transparent 60%),
+    var(--fondo)}
+  /* stadium light beams */
+  .beams{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.5}
+  .beams span{position:absolute;top:-30%;width:150px;height:150%;background:linear-gradient(to bottom,rgba(245,196,0,.14),transparent 70%);filter:blur(6px);transform:skewX(-14deg)}
+  .beams span:nth-child(1){left:18%}
+  .beams span:nth-child(2){left:40%;animation:beam 7s ease-in-out infinite}
+  .beams span:nth-child(3){left:66%}
+  .beams span:nth-child(4){left:84%;animation:beam 9s ease-in-out infinite .5s}
+  @keyframes beam{0%,100%{opacity:.5}50%{opacity:.9}}
+  /* floating referee motifs */
+  .motif{position:absolute;pointer-events:none;opacity:.9;z-index:1}
+  .motif.card{width:42px;height:58px;border-radius:7px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .motif.yellow{background:linear-gradient(145deg,var(--oro-2),var(--oro-apagado))}
+  .motif.red{background:linear-gradient(145deg,#ff5a50,#d62419)}
+  .m1{top:16%;left:6%;transform:rotate(-18deg);animation:float1 6s ease-in-out infinite}
+  .m2{top:60%;left:10%;transform:rotate(12deg);animation:float2 7s ease-in-out infinite}
+  .m3{top:12%;right:4%;animation:float2 8s ease-in-out infinite}
+  .m4{bottom:12%;right:8%;animation:float1 6.5s ease-in-out infinite .4s}
+  .motif svg{display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(-16px) rotate(-14deg)}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-14px) rotate(16deg)}}
+  /* pitch arc at the bottom */
+  .pitch{position:absolute;left:0;right:0;bottom:-2px;height:140px;pointer-events:none;opacity:.5}
+  .pitch svg{width:100%;height:100%}
+
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-top:76px;padding-bottom:84px;min-height:calc(100vh - 68px)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.35);color:var(--oro);font-size:13px;font-weight:700;padding:7px 15px;border-radius:30px;margin-bottom:24px}
+  .hero h1{font-size:clamp(35px,5.4vw,60px);font-weight:800;line-height:1.05;letter-spacing:-1.8px;margin-bottom:20px}
+  .hero h1 .oro{color:var(--oro);text-shadow:0 0 36px rgba(245,196,0,.35)}
   .hero .sub{font-size:clamp(16px,2.2vw,20px);color:var(--gris-claro);max-width:520px;margin-bottom:34px}
   .hero .nota{margin-top:22px;font-size:14px;color:var(--gris)}
   .hero .nota b{color:var(--gris-claro);font-weight:600}
@@ -90,30 +117,46 @@
   [data-enter] .anim.d2{animation-delay:.13s}
   [data-enter] .anim.d3{animation-delay:.21s}
   [data-enter] .anim.d4{animation-delay:.29s}
-  [data-enter] .phone-wrap{opacity:0;transform:translateY(26px) scale(.98);animation:rise .8s .18s cubic-bezier(.2,.7,.2,1) forwards}
+  [data-enter] .phone-wrap{opacity:0;transform:translateY(26px) scale(.98);animation:rise .85s .2s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
   /* PHONE MOCKUP */
-  .phone-wrap{display:flex;justify-content:center;perspective:1200px}
-  .phone{width:300px;max-width:84vw;background:#000;border:2px solid #2a2a30;border-radius:40px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset;position:relative}
-  .phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#000;border-radius:16px;z-index:3}
-  .screen{background:linear-gradient(180deg,#141417,#0f0f12);border-radius:30px;overflow:hidden;min-height:560px;padding:44px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{width:302px;max-width:84vw;background:#000;border:2px solid #26262c;border-radius:42px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 60px rgba(245,196,0,.08),0 0 0 1px rgba(255,255,255,.04) inset;position:relative}
+  .phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:108px;height:26px;background:#000;border-radius:16px;z-index:3}
+  .screen{background:radial-gradient(130% 80% at 50% 0%, #19191e, #0e0e11);border-radius:32px;overflow:hidden;min-height:558px;padding:46px 16px 18px;display:flex;flex-direction:column;gap:13px}
   .app-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--gris)}
-  .app-top .pill{background:rgba(245,196,0,.14);color:var(--oro);padding:4px 10px;border-radius:20px;font-weight:700;font-size:11px}
-  .q-rule{font-size:11px;color:var(--oro);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
-  .q-text{font-size:15px;font-weight:600;line-height:1.4;color:var(--blanco)}
-  .opt{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:12px 13px;font-size:13px;color:var(--gris-claro);display:flex;align-items:center;gap:10px}
-  .opt .key{width:22px;height:22px;border-radius:7px;background:var(--superficie);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gris);flex-shrink:0}
-  .opt.ok{border-color:var(--verde);background:rgba(52,199,89,.12);color:#fff}
-  .opt.ok .key{background:var(--verde);color:#062a12}
-  .pct{margin-top:4px;background:var(--superficie);border-radius:12px;padding:11px 13px}
-  .pct .row{display:flex;justify-content:space-between;font-size:11px;color:var(--gris);margin-bottom:7px}
-  .pct .row b{color:var(--verde);font-weight:700}
-  .pct .bar{height:7px;background:#000;border-radius:6px;overflow:hidden}
-  .pct .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#7ee29a);border-radius:6px;animation:fill 1.3s .6s cubic-bezier(.3,.8,.3,1) forwards}
-  @keyframes fill{to{width:68%}}
+  .app-top .streak{background:rgba(255,149,0,.14);color:#ff9f0a;padding:4px 10px;border-radius:20px;font-weight:700;font-size:11px}
+  .scr-h{font-size:12px;color:var(--gris);font-weight:600;letter-spacing:.3px}
 
-  /* STRIP / STATS */
+  /* readiness ring */
+  .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px}
+  .ring{position:relative;width:150px;height:150px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .track{stroke:#000;stroke-width:12;fill:none}
+  .ring .prog{stroke:url(#g);stroke-width:12;fill:none;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;animation:ring 1.4s .5s cubic-bezier(.3,.8,.3,1) forwards}
+  @keyframes ring{to{stroke-dashoffset:90}}
+  .ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .mid b{font-size:34px;font-weight:800;letter-spacing:-1px}
+  .ring .mid small{font-size:11px;color:var(--gris)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini{background:var(--superficie);border:1px solid var(--borde);border-radius:13px;padding:11px 12px}
+  .mini .v{font-size:17px;font-weight:800;color:var(--oro)}
+  .mini .l{font-size:11px;color:var(--gris);margin-top:2px}
+  /* comparison bars */
+  .cmp{background:var(--superficie);border:1px solid var(--borde);border-radius:13px;padding:12px}
+  .cmp .ct{font-size:12px;font-weight:700;margin-bottom:9px;display:flex;justify-content:space-between}
+  .cmp .ct span{color:var(--gris);font-weight:600}
+  .cbar{height:9px;background:#000;border-radius:6px;overflow:hidden;margin-bottom:7px}
+  .cbar i{display:block;height:100%;border-radius:6px}
+  .cbar.you i{background:linear-gradient(90deg,var(--oro),var(--oro-2));animation:grow 1.2s .5s cubic-bezier(.3,.8,.3,1) both}
+  .cbar.com i{background:#3a3a42}
+  @keyframes grow{from{width:0}}
+  .leg{display:flex;gap:14px;font-size:10.5px;color:var(--gris);margin-top:2px}
+  .leg b{color:var(--oro)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:4px}
+
+  /* STRIP */
   .strip{border-bottom:1px solid var(--borde);background:var(--fondo-2)}
   .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:34px 0}
   .stat{text-align:center}
@@ -121,22 +164,22 @@
   .stat small{display:block;font-size:12px;color:var(--gris);margin-top:4px}
 
   /* SECTION BASE */
-  section{padding:84px 0}
-  .sec-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  section{padding:88px 0;position:relative}
+  .sec-head{max-width:640px;margin:0 auto 54px;text-align:center}
   .sec-head .kick{color:var(--oro);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
   .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:14px;line-height:1.1}
   .sec-head p{color:var(--gris-claro);font-size:17px}
 
   /* FEATURES */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:28px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-  .card:hover{transform:translateY(-4px);border-color:var(--borde-2);background:var(--tarjeta)}
+  .card{background:linear-gradient(160deg,var(--superficie),#121214);border:1px solid var(--borde);border-radius:var(--radio);padding:28px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;position:relative}
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,196,0,.45);box-shadow:0 18px 40px rgba(0,0,0,.4)}
   .card .ico{width:52px;height:52px;border-radius:14px;background:rgba(245,196,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
   .card .ico svg{width:26px;height:26px;stroke:var(--oro);fill:none;stroke-width:1.8}
   .card h3{font-size:19px;font-weight:700;margin-bottom:8px}
   .card p{color:var(--gris-claro);font-size:14.5px}
 
-  /* SHOWCASE (split) */
+  /* SHOWCASE */
   .showcase .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   .showcase.rev .copy{order:2}
   .showcase h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.12;margin-bottom:16px}
@@ -146,7 +189,7 @@
   .ticklist svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
 
   /* ranking mock */
-  .rank{background:var(--superficie);border:1px solid var(--borde);border-radius:22px;padding:22px;max-width:380px;margin:0 auto;width:100%}
+  .rank{background:linear-gradient(160deg,var(--superficie),#101013);border:1px solid var(--borde);border-radius:22px;padding:22px;max-width:380px;margin:0 auto;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4)}
   .rank .rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
   .rank .rh b{font-size:16px}
   .rank .rh span{font-size:12px;color:var(--gris);background:var(--tarjeta);padding:5px 11px;border-radius:20px}
@@ -155,7 +198,7 @@
   .rrow .pos{width:26px;font-weight:800;color:var(--gris);text-align:center;flex-shrink:0}
   .rrow.top .pos{color:var(--oro)}
   .rrow .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#3a3a40,#222);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--gris-claro);flex-shrink:0}
-  .rrow.top .av{background:linear-gradient(145deg,var(--oro),var(--oro-apagado));color:#111}
+  .rrow.top .av{background:linear-gradient(145deg,var(--oro-2),var(--oro-apagado));color:#111}
   .rrow .nm{flex:1;font-size:14px;font-weight:600}
   .rrow .sc{font-size:13px;color:var(--gris);font-weight:600}
   .rrow.me .sc{color:var(--oro)}
@@ -169,7 +212,7 @@
   /* PRICING */
   .prices{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto}
   .price{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:30px}
-  .price.pro{border-color:var(--oro);background:linear-gradient(160deg,rgba(245,196,0,.1),var(--superficie))}
+  .price.pro{border-color:var(--oro);background:linear-gradient(160deg,rgba(245,196,0,.12),var(--superficie));box-shadow:0 20px 50px rgba(245,196,0,.08)}
   .price .tag{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gris)}
   .price.pro .tag{color:var(--oro)}
   .price .amt{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0 4px}
@@ -179,26 +222,34 @@
   .price li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--gris-claro)}
   .price li svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
 
-  /* CTA */
-  .cta-band .inner{background:linear-gradient(135deg,rgba(245,196,0,.16),rgba(245,196,0,.03));border:1px solid var(--borde-2);border-radius:26px;padding:60px 28px;text-align:center}
+  /* CTA with pitch */
+  .cta-band{overflow:hidden}
+  .cta-band .inner{position:relative;background:linear-gradient(135deg,rgba(245,196,0,.18),rgba(245,196,0,.03));border:1px solid var(--borde-2);border-radius:26px;padding:64px 28px;text-align:center;overflow:hidden}
+  .cta-band .inner .pitchbg{position:absolute;inset:0;opacity:.14;pointer-events:none}
+  .cta-band .inner .pitchbg svg{width:100%;height:100%}
+  .cta-band h2,.cta-band p,.cta-band .stores{position:relative;z-index:2}
   .cta-band h2{font-size:clamp(27px,4vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
   .cta-band p{color:var(--gris-claro);font-size:17px;margin-bottom:30px}
   .cta-band .stores{justify-content:center}
 
   /* FOOTER */
-  footer{border-top:1px solid var(--borde);padding:42px 0;color:var(--gris);font-size:14px}
+  footer{border-top:1px solid var(--borde);padding:42px 0 30px;color:var(--gris);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
   .foot a{color:var(--gris-claro)}
   .foot a:hover{color:var(--oro)}
-  .foot .links{display:flex;gap:20px}
+  .foot .links{display:flex;gap:20px;flex-wrap:wrap}
+  .legal{margin-top:24px;padding-top:20px;border-top:1px solid var(--borde);display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px}
+  .legal a{color:var(--gris)}
+  .legal a:hover{color:var(--oro)}
 
   /* RESPONSIVE */
   @media(max-width:900px){
-    .hero .wrap{grid-template-columns:1fr;gap:40px;text-align:center;min-height:0;padding-top:56px;padding-bottom:56px}
+    .hero .wrap{grid-template-columns:1fr;gap:38px;text-align:center;min-height:0;padding-top:52px;padding-bottom:64px}
     .hero .sub{margin-left:auto;margin-right:auto}
     .hero .stores{justify-content:center}
     .badge{margin-left:auto;margin-right:auto}
     .phone-wrap{order:-1}
+    .motif,.beams{display:none}
     .stats{grid-template-columns:repeat(3,1fr);gap:22px 14px}
     .grid{grid-template-columns:1fr 1fr}
     .showcase .wrap{grid-template-columns:1fr;gap:34px}
@@ -218,7 +269,8 @@
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     [data-enter] .anim,[data-enter] .phone-wrap{opacity:1!important;transform:none!important}
-    .pct .bar span{width:68%!important}
+    .ring .prog{stroke-dashoffset:90!important}
+    .cbar.you i{width:revert!important}
   }
 </style>
 </head>
@@ -228,7 +280,7 @@
 <header>
   <nav class="wrap" aria-label="Principal">
     <a href="#top" class="logo" aria-label="RefAcademy, inicio">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2.5a7.5 7.5 0 016.9 4.6l-2.5 1.8-2.9-2.1V5.6a7.5 7.5 0 01.5-.1zM10 5.7v2.1l-2.9 2.1L4.6 8A7.5 7.5 0 0110 5.7zM4.1 10.8l2.4 1.8-1 3.1h-.6A7.5 7.5 0 014.1 10.8zm3.6 7.4l1-3h5.6l1 3A7.4 7.4 0 0112 19.5a7.4 7.4 0 01-4.3-1.3zm10.9-2.5h-.6l-1-3.1 2.4-1.8a7.5 7.5 0 01-.8 4.9zM12 9l2.6 1.9-1 3.1H10.4l-1-3.1L12 9z"/></svg></span>
+      <img src="logo-mark.png" alt="" width="34" height="34">
       Ref<span class="oro">Academy</span>
     </a>
     <div class="nav-links">
@@ -243,11 +295,18 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <div class="beams" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="motif card yellow m1" aria-hidden="true"></div>
+  <div class="motif card red m2" aria-hidden="true"></div>
+  <div class="motif m3" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#141417" stroke="#F5C400" stroke-width="2"/><path d="M24 11l3.5 2.5-1.3 4.1h-4.4l-1.3-4.1zM13 19.5l4.2-.1 1.3 4.1-3.6 2.6-3.4-2.5zm22 0l1.5 4.1-3.4 2.5-3.6-2.6 1.3-4.1zM18 30l3.5-2.6h5l3.5 2.6-1.4 4.1h-9.2z" fill="#F5C400"/></svg></div>
+  <div class="motif m4" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><path d="M30 10a8 8 0 100 16h-9a5 5 0 010-10 7 7 0 019-6z" fill="none" stroke="#F5C400" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="18" r="3.4" fill="#F5C400"/></svg></div>
+  <div class="pitch" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none" fill="none" stroke="rgba(245,196,0,.5)" stroke-width="1.5"><path d="M0 138 H1200"/><ellipse cx="600" cy="150" rx="150" ry="46"/><path d="M520 138 h160 v-40 h-160 z"/></svg></div>
+
   <div class="wrap">
     <div class="copy">
       <span class="badge anim d1">⚽ Preparación de árbitros de fútbol</span>
       <h1 class="anim d2">Aprueba tu examen de <span class="oro">árbitro</span> sin dejarte nada</h1>
-      <p class="sub anim d3">Más de 1.100 preguntas organizadas por las 17 Reglas del IFAB, preparación física con GPS, nutrición y rankings con tus compañeros. Toda tu preparación en una sola app.</p>
+      <p class="sub anim d3">Más de 1.100 preguntas por las 17 Reglas del IFAB, preparación física con GPS, nutrición y rankings con tus compañeros. Toda tu preparación en una sola app.</p>
       <div class="stores anim d4" id="descarga">
         <a class="store" href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener" aria-label="Descargar RefAcademy en el App Store">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 2.98-.76.86-2.02 1.52-3.04 1.44-.14-1.1.42-2.26 1.08-2.98.76-.84 2.08-1.48 3.08-1.44zM20.9 17.1c-.56 1.3-.84 1.88-1.56 3.02-1 1.6-2.42 3.6-4.18 3.6-1.56 0-1.96-1.02-4.06-1-2.1.02-2.54 1.02-4.1 1-1.76-.02-3.1-1.82-4.1-3.42C-.1 17.24-.36 11.76 1.32 9.1c1.18-1.9 3.04-3 4.8-3 1.78 0 2.9 1.02 4.36 1.02 1.42 0 2.28-1.02 4.34-1.02 1.56 0 3.22.86 4.4 2.34-3.86 2.12-3.24 7.64 1.68 8.66z"/></svg>
@@ -262,18 +321,29 @@
     </div>
 
     <div class="phone-wrap">
-      <div class="phone" role="img" aria-label="Pantalla de la app RefAcademy: una pregunta de test de la Regla 12 con la respuesta correcta marcada y el porcentaje de usuarios que acierta.">
+      <div class="phone" role="img" aria-label="Pantalla de progreso de la app RefAcademy: un indicador de preparación al 78%, racha de días y próximo examen.">
         <span class="notch" aria-hidden="true"></span>
         <div class="screen">
-          <div class="app-top"><span>Examen · Regla 12</span><span class="pill">Pregunta 7/20</span></div>
-          <div class="q-rule">Faltas e incorrecciones</div>
-          <div class="q-text">Un defensor detiene con la mano un balón que entraba en su portería. ¿Qué decisión es correcta?</div>
-          <div class="opt"><span class="key">A</span>Tiro libre indirecto y amonestación</div>
-          <div class="opt ok"><span class="key">B</span>Penalti y expulsión por impedir un gol</div>
-          <div class="opt"><span class="key">C</span>Penalti y amonestación</div>
-          <div class="pct">
-            <div class="row"><span>Aciertan esta pregunta</span><b>68%</b></div>
-            <div class="bar"><span></span></div>
+          <div class="app-top"><span>Tu progreso</span><span class="streak">🔥 12 días de racha</span></div>
+          <div class="ring-wrap">
+            <div class="ring">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C400"/><stop offset="1" stop-color="#ffd835"/></linearGradient></defs>
+                <circle class="track" cx="75" cy="75" r="65"/>
+                <circle class="prog" cx="75" cy="75" r="65"/>
+              </svg>
+              <div class="mid"><b>78%</b><small>listo para el examen</small></div>
+            </div>
+          </div>
+          <div class="duo">
+            <div class="mini"><div class="v">8,4<span style="font-size:12px;color:var(--gris)">/10</span></div><div class="l">Media de aciertos</div></div>
+            <div class="mini"><div class="v">24 días</div><div class="l">Para tu examen</div></div>
+          </div>
+          <div class="cmp">
+            <div class="ct">Regla 12 · Faltas <span>82%</span></div>
+            <div class="cbar you"><i style="width:82%"></i></div>
+            <div class="ct" style="margin-top:4px">Regla 11 · Fuera de juego <span>71%</span></div>
+            <div class="cbar you"><i style="width:71%"></i></div>
           </div>
         </div>
       </div>
@@ -305,14 +375,14 @@
     </div>
     <div class="grid">
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
         <h3>Teoría por reglas</h3>
         <p>Más de 1.100 preguntas tipo test organizadas por las 17 Reglas del IFAB. Modo examen aleatorio o repaso regla a regla.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M14 8h4v4"/></svg></div>
         <h3>% de acierto real</h3>
-        <p>Tras cada pregunta ves qué porcentaje de usuarios la acierta, para detectar las trampas y las reglas que más fallan.</p>
+        <p>Compara tu media con la de la comunidad por regla, detecta las preguntas trampa y deja de perder puntos tontos.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
@@ -338,31 +408,40 @@
   </div>
 </section>
 
-<!-- SHOWCASE 1: % acierto -->
-<section class="showcase" id="dificiles">
+<!-- SHOWCASE 1: media vs comunidad -->
+<section class="showcase" id="media">
   <div class="wrap">
     <div class="copy">
-      <h2>Aprende de las preguntas que todos fallan</h2>
-      <p>Cada pregunta guarda el porcentaje real de aciertos de la comunidad. Así sabes cuáles son las reglas trampa y dejas de perder puntos tontos el día del examen.</p>
+      <h2>Mide tu nivel contra toda la comunidad</h2>
+      <p>Cada regla guarda tu media de aciertos y la del resto de árbitros. Así sabes exactamente dónde estás por encima y qué reglas tienes que apretar antes del examen.</p>
       <ul class="ticklist">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Dificultad real de cada pregunta, no estimada</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Repaso centrado en tus fallos por regla</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Explicación y regla aplicable en cada respuesta</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tu media frente a la comunidad, regla a regla</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Repaso centrado en tus puntos débiles</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Progreso que sube examen tras examen</li>
       </ul>
     </div>
     <div class="phone-wrap">
-      <div class="phone" role="img" aria-label="Pantalla de repaso de RefAcademy mostrando una pregunta con su porcentaje de acierto.">
+      <div class="phone" role="img" aria-label="Pantalla de estadísticas de RefAcademy comparando tu media de aciertos con la de la comunidad por cada regla.">
         <span class="notch" aria-hidden="true"></span>
         <div class="screen">
-          <div class="app-top"><span>Repaso · Regla 11</span><span class="pill">Fuera de juego</span></div>
-          <div class="q-rule">Posición de fuera de juego</div>
-          <div class="q-text">¿Está en fuera de juego un atacante que recibe el balón directamente de un saque de banda?</div>
-          <div class="opt"><span class="key">A</span>Sí, si está por delante del balón</div>
-          <div class="opt ok"><span class="key">B</span>No, nunca desde un saque de banda</div>
-          <div class="opt"><span class="key">C</span>Solo si hay un rival por detrás</div>
-          <div class="pct">
-            <div class="row"><span>Aciertan esta pregunta</span><b>68%</b></div>
-            <div class="bar"><span></span></div>
+          <div class="app-top"><span>Tu nivel por reglas</span><span class="streak" style="background:rgba(52,199,89,.14);color:#34c759">+6% este mes</span></div>
+          <div class="cmp">
+            <div class="ct">Regla 11 · Fuera de juego <span>Tú 82%</span></div>
+            <div class="cbar you"><i style="width:82%"></i></div>
+            <div class="cbar com"><i style="width:68%"></i></div>
+            <div class="leg"><span><span class="dot" style="background:var(--oro)"></span><b>Tú</b></span><span><span class="dot" style="background:#3a3a42"></span>Comunidad 68%</span></div>
+          </div>
+          <div class="cmp">
+            <div class="ct">Regla 12 · Faltas <span>Tú 74%</span></div>
+            <div class="cbar you"><i style="width:74%"></i></div>
+            <div class="cbar com"><i style="width:70%"></i></div>
+            <div class="leg"><span><span class="dot" style="background:var(--oro)"></span><b>Tú</b></span><span><span class="dot" style="background:#3a3a42"></span>Comunidad 70%</span></div>
+          </div>
+          <div class="cmp">
+            <div class="ct">Regla 14 · El penalti <span>Tú 90%</span></div>
+            <div class="cbar you"><i style="width:90%"></i></div>
+            <div class="cbar com"><i style="width:81%"></i></div>
+            <div class="leg"><span><span class="dot" style="background:var(--oro)"></span><b>Tú</b></span><span><span class="dot" style="background:#3a3a42"></span>Comunidad 81%</span></div>
           </div>
         </div>
       </div>
@@ -429,7 +508,7 @@
         <div class="per">para siempre</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tests por las 17 Reglas del IFAB</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Porcentaje de acierto de la comunidad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tu media frente a la comunidad</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Registro de entrenos con GPS</li>
         </ul>
       </div>
@@ -452,6 +531,7 @@
 <section class="cta-band">
   <div class="wrap">
     <div class="inner">
+      <div class="pitchbg" aria-hidden="true"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#F5C400" stroke-width="2"><rect x="30" y="30" width="940" height="340" rx="4"/><line x1="500" y1="30" x2="500" y2="370"/><circle cx="500" cy="200" r="70"/><rect x="30" y="120" width="110" height="160"/><rect x="860" y="120" width="110" height="160"/></svg></div>
       <h2>Empieza a prepararte hoy</h2>
       <p>Descarga RefAcademy gratis y da el primer paso para ser árbitro.</p>
       <div class="stores">
@@ -470,15 +550,22 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="wrap foot">
-    <a href="#top" class="logo" aria-label="RefAcademy">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 7l2.6 1.9-1 3.1H10.4l-1-3.1L12 9z"/></svg></span>
-      Ref<span class="oro">Academy</span>
-    </a>
-    <div>© 2026 RefAcademy · un producto de <a href="https://ebregis.com" target="_blank" rel="noopener">EBREGIS</a></div>
-    <div class="links">
-      <a href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp" target="_blank" rel="noopener">Google Play</a>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="logo" aria-label="RefAcademy">
+        <img src="logo-mark.png" alt="" width="30" height="30">
+        Ref<span class="oro">Academy</span>
+      </a>
+      <div>© 2026 RefAcademy · un producto de <a href="https://ebregis.com" target="_blank" rel="noopener">EBREGIS</a></div>
+      <div class="links">
+        <a href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+    <div class="legal">
+      <a href="https://ebregis.com/#legal">Aviso legal</a>
+      <a href="https://ebregis.com/#privacy">Política de privacidad</a>
+      <a href="https://ebregis.com/#cookies">Política de cookies</a>
     </div>
   </div>
 </footer>
