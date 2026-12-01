@@ -52,7 +52,7 @@
   /* NAV */
   header{position:sticky;top:0;z-index:60;background:rgba(10,10,12,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--borde)}
   nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-1px}
   .logo img{width:34px;height:34px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(245,196,0,.3))}
   .logo .oro{color:var(--oro)}
   .nav-links{display:flex;gap:30px;align-items:center}
@@ -223,7 +223,7 @@
   .price li svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
 
   /* CTA with pitch */
-  .cta-band{overflow:hidden}
+  .cta-band{overflow:hidden;scroll-margin-top:90px}
   .cta-band .inner{position:relative;background:linear-gradient(135deg,rgba(245,196,0,.18),rgba(245,196,0,.03));border:1px solid var(--borde-2);border-radius:26px;padding:64px 28px;text-align:center;overflow:hidden}
   .cta-band .inner .pitchbg{position:absolute;inset:0;opacity:.14;pointer-events:none}
   .cta-band .inner .pitchbg svg{width:100%;height:100%}
@@ -289,7 +289,7 @@
       <a href="#precios">Precios</a>
       <a href="#idiomas">Idiomas</a>
     </div>
-    <a href="#descarga" class="btn">Descargar</a>
+    <a href="#descargar" class="btn">Descargar</a>
   </nav>
 </header>
 
@@ -528,7 +528,7 @@
 </section>
 
 <!-- CTA -->
-<section class="cta-band">
+<section class="cta-band" id="descargar">
   <div class="wrap">
     <div class="inner">
       <div class="pitchbg" aria-hidden="true"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#F5C400" stroke-width="2"><rect x="30" y="30" width="940" height="340" rx="4"/><line x1="500" y1="30" x2="500" y2="370"/><circle cx="500" cy="200" r="70"/><rect x="30" y="120" width="110" height="160"/><rect x="860" y="120" width="110" height="160"/></svg></div>
@@ -563,9 +563,9 @@
       </div>
     </div>
     <div class="legal">
-      <a href="https://ebregis.com/#legal">Aviso legal</a>
-      <a href="https://ebregis.com/#privacy">Política de privacidad</a>
-      <a href="https://ebregis.com/#cookies">Política de cookies</a>
+      <a href="aviso-legal/">Aviso legal</a>
+      <a href="privacidad/">Política de privacidad</a>
+      <a href="cookies/">Política de cookies</a>
     </div>
   </div>
 </footer>
