@@ -1,47 +1,501 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="software">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Descarga RefAcademy</title>
-  <style>
-    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(120% 120% at 50% 0%, #0f7a3a, #0a5c2c 50%, #063d1d);
-      color:#fff; min-height:100vh; display:flex; flex-direction:column;
-      align-items:center; justify-content:center; text-align:center; padding:24px; }
-    h1 { font-size:2rem; margin:0 0 6px; }
-    p { color:#cfeedd; margin:0 0 28px; }
-    .btns { display:flex; flex-direction:column; gap:14px; width:100%; max-width:320px; }
-    a.store { display:block; padding:16px 20px; border-radius:14px; font-weight:700;
-      text-decoration:none; font-size:1.05rem; box-shadow:0 8px 20px rgba(0,0,0,.25); }
-    .play { background:#fff; color:#063d1d; }
-    .apple { background:#000; color:#fff; }
-    small { display:block; margin-top:22px; color:#9ec9af; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>RefAcademy — Aprueba tu examen de árbitro de fútbol</title>
+<meta name="description" content="RefAcademy es la app para preparar el examen de árbitro de fútbol: 1.100+ preguntas por las 17 Reglas del IFAB, preparación física con GPS, nutrición y rankings con tus compañeros. iOS y Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RefAcademy — Aprueba tu examen de árbitro de fútbol">
+<meta property="og:description" content="1.100+ preguntas por las 17 Reglas del IFAB, entrenos con GPS y rankings con tus compañeros. Gratis en iOS y Android.">
+<meta property="og:url" content="https://ebregis.com/refacademy/">
+<style>
+  :root{
+    --fondo:#0d0d0f;
+    --fondo-2:#121214;
+    --superficie:#1a1a1d;
+    --tarjeta:#202024;
+    --borde:#2e2e33;
+    --borde-2:#3a3a40;
+    --oro:#F5C400;
+    --oro-apagado:#d9ae00;
+    --blanco:#f5f5f7;
+    --gris:#8a8a90;
+    --gris-claro:#c3c3c9;
+    --verde:#34c759;
+    --rojo:#ff453a;
+    --radio:18px;
+    --wrap:1120px;
+    --gutter:24px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--fondo);color:var(--blanco);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--oro);color:#000;padding:10px 16px;border-radius:10px;font-weight:700;z-index:200}
+  .skip:focus{left:16px}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:60;background:rgba(13,13,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borde)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.4px}
+  .logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--oro),var(--oro-apagado));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,196,0,.3)}
+  .logo .mark svg{width:19px;height:19px;display:block}
+  .logo b{font-weight:800}
+  .logo .oro{color:var(--oro)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--gris-claro);font-size:15px;font-weight:500;position:relative;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--oro);transition:width .25s ease}
+  .nav-links a:hover{color:var(--blanco)}
+  .nav-links a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,var(--oro),var(--oro-apagado));color:#111;font-weight:700;padding:11px 20px;border-radius:12px;font-size:15px;border:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 6px 18px rgba(245,196,0,.22)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(245,196,0,.32)}
+  .btn:active{transform:translateY(0)}
+  @media(max-width:800px){.nav-links{display:none}}
+
+  /* STORE BUTTONS */
+  .stores{display:flex;gap:14px;flex-wrap:wrap}
+  .store{display:flex;align-items:center;gap:11px;background:#000;border:1px solid var(--borde-2);border-radius:14px;padding:12px 20px;transition:transform .15s ease,border-color .2s ease}
+  .store:hover{transform:translateY(-2px);border-color:var(--oro)}
+  .store svg{width:26px;height:26px;fill:#fff;flex-shrink:0}
+  .store .s-txt{text-align:left;line-height:1.15}
+  .store .s-txt small{display:block;font-size:11px;color:var(--gris)}
+  .store .s-txt b{font-size:16px;font-weight:600}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--borde)}
+  .hero::before{content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:820px;height:820px;max-width:140%;background:radial-gradient(circle,rgba(245,196,0,.13),transparent 62%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-top:72px;padding-bottom:72px;min-height:calc(100vh - 66px)}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--tarjeta);border:1px solid var(--borde-2);color:var(--oro);font-size:13px;font-weight:600;padding:7px 15px;border-radius:30px;margin-bottom:24px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1.06;letter-spacing:-1.6px;margin-bottom:20px}
+  .hero h1 .oro{color:var(--oro)}
+  .hero .sub{font-size:clamp(16px,2.2vw,20px);color:var(--gris-claro);max-width:520px;margin-bottom:34px}
+  .hero .nota{margin-top:22px;font-size:14px;color:var(--gris)}
+  .hero .nota b{color:var(--gris-claro);font-weight:600}
+
+  /* ENTRANCE */
+  [data-enter] .anim{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  [data-enter] .anim.d1{animation-delay:.05s}
+  [data-enter] .anim.d2{animation-delay:.13s}
+  [data-enter] .anim.d3{animation-delay:.21s}
+  [data-enter] .anim.d4{animation-delay:.29s}
+  [data-enter] .phone-wrap{opacity:0;transform:translateY(26px) scale(.98);animation:rise .8s .18s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* PHONE MOCKUP */
+  .phone-wrap{display:flex;justify-content:center;perspective:1200px}
+  .phone{width:300px;max-width:84vw;background:#000;border:2px solid #2a2a30;border-radius:40px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset;position:relative}
+  .phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#000;border-radius:16px;z-index:3}
+  .screen{background:linear-gradient(180deg,#141417,#0f0f12);border-radius:30px;overflow:hidden;min-height:560px;padding:44px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .app-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--gris)}
+  .app-top .pill{background:rgba(245,196,0,.14);color:var(--oro);padding:4px 10px;border-radius:20px;font-weight:700;font-size:11px}
+  .q-rule{font-size:11px;color:var(--oro);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  .q-text{font-size:15px;font-weight:600;line-height:1.4;color:var(--blanco)}
+  .opt{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:12px 13px;font-size:13px;color:var(--gris-claro);display:flex;align-items:center;gap:10px}
+  .opt .key{width:22px;height:22px;border-radius:7px;background:var(--superficie);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gris);flex-shrink:0}
+  .opt.ok{border-color:var(--verde);background:rgba(52,199,89,.12);color:#fff}
+  .opt.ok .key{background:var(--verde);color:#062a12}
+  .pct{margin-top:4px;background:var(--superficie);border-radius:12px;padding:11px 13px}
+  .pct .row{display:flex;justify-content:space-between;font-size:11px;color:var(--gris);margin-bottom:7px}
+  .pct .row b{color:var(--verde);font-weight:700}
+  .pct .bar{height:7px;background:#000;border-radius:6px;overflow:hidden}
+  .pct .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#7ee29a);border-radius:6px;animation:fill 1.3s .6s cubic-bezier(.3,.8,.3,1) forwards}
+  @keyframes fill{to{width:68%}}
+
+  /* STRIP / STATS */
+  .strip{border-bottom:1px solid var(--borde);background:var(--fondo-2)}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:34px 0}
+  .stat{text-align:center}
+  .stat b{display:block;color:var(--oro);font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.5px}
+  .stat small{display:block;font-size:12px;color:var(--gris);margin-top:4px}
+
+  /* SECTION BASE */
+  section{padding:84px 0}
+  .sec-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  .sec-head .kick{color:var(--oro);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:14px;line-height:1.1}
+  .sec-head p{color:var(--gris-claro);font-size:17px}
+
+  /* FEATURES */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:28px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--borde-2);background:var(--tarjeta)}
+  .card .ico{width:52px;height:52px;border-radius:14px;background:rgba(245,196,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .ico svg{width:26px;height:26px;stroke:var(--oro);fill:none;stroke-width:1.8}
+  .card h3{font-size:19px;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--gris-claro);font-size:14.5px}
+
+  /* SHOWCASE (split) */
+  .showcase .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .showcase.rev .copy{order:2}
+  .showcase h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.12;margin-bottom:16px}
+  .showcase .copy p{color:var(--gris-claro);font-size:16.5px;margin-bottom:22px}
+  .ticklist{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .ticklist li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--gris-claro)}
+  .ticklist svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+
+  /* ranking mock */
+  .rank{background:var(--superficie);border:1px solid var(--borde);border-radius:22px;padding:22px;max-width:380px;margin:0 auto;width:100%}
+  .rank .rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .rank .rh b{font-size:16px}
+  .rank .rh span{font-size:12px;color:var(--gris);background:var(--tarjeta);padding:5px 11px;border-radius:20px}
+  .rrow{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:13px;margin-bottom:8px;background:var(--tarjeta);border:1px solid transparent}
+  .rrow.me{border-color:var(--oro);background:rgba(245,196,0,.1)}
+  .rrow .pos{width:26px;font-weight:800;color:var(--gris);text-align:center;flex-shrink:0}
+  .rrow.top .pos{color:var(--oro)}
+  .rrow .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#3a3a40,#222);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--gris-claro);flex-shrink:0}
+  .rrow.top .av{background:linear-gradient(145deg,var(--oro),var(--oro-apagado));color:#111}
+  .rrow .nm{flex:1;font-size:14px;font-weight:600}
+  .rrow .sc{font-size:13px;color:var(--gris);font-weight:600}
+  .rrow.me .sc{color:var(--oro)}
+
+  /* IDIOMAS */
+  .idiomas{text-align:center;background:var(--fondo-2);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+  .langs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+  .lang{background:var(--tarjeta);border:1px solid var(--borde);border-radius:30px;padding:9px 18px;font-size:14px;color:var(--gris-claro);transition:border-color .2s ease,color .2s ease}
+  .lang:hover{border-color:var(--oro);color:var(--blanco)}
+
+  /* PRICING */
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto}
+  .price{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:30px}
+  .price.pro{border-color:var(--oro);background:linear-gradient(160deg,rgba(245,196,0,.1),var(--superficie))}
+  .price .tag{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gris)}
+  .price.pro .tag{color:var(--oro)}
+  .price .amt{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0 4px}
+  .price .amt small{font-size:15px;font-weight:600;color:var(--gris)}
+  .price .per{color:var(--gris);font-size:14px;margin-bottom:18px}
+  .price ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .price li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--gris-claro)}
+  .price li svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+
+  /* CTA */
+  .cta-band .inner{background:linear-gradient(135deg,rgba(245,196,0,.16),rgba(245,196,0,.03));border:1px solid var(--borde-2);border-radius:26px;padding:60px 28px;text-align:center}
+  .cta-band h2{font-size:clamp(27px,4vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+  .cta-band p{color:var(--gris-claro);font-size:17px;margin-bottom:30px}
+  .cta-band .stores{justify-content:center}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--borde);padding:42px 0;color:var(--gris);font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+  .foot a{color:var(--gris-claro)}
+  .foot a:hover{color:var(--oro)}
+  .foot .links{display:flex;gap:20px}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;text-align:center;min-height:0;padding-top:56px;padding-bottom:56px}
+    .hero .sub{margin-left:auto;margin-right:auto}
+    .hero .stores{justify-content:center}
+    .badge{margin-left:auto;margin-right:auto}
+    .phone-wrap{order:-1}
+    .stats{grid-template-columns:repeat(3,1fr);gap:22px 14px}
+    .grid{grid-template-columns:1fr 1fr}
+    .showcase .wrap{grid-template-columns:1fr;gap:34px}
+    .showcase.rev .copy{order:0}
+    .ticklist{max-width:420px;margin:0 auto}
+  }
+  @media(max-width:620px){
+    section{padding:62px 0}
+    .grid{grid-template-columns:1fr}
+    .prices{grid-template-columns:1fr}
+    .stores{flex-direction:column}
+    .store{width:100%;justify-content:center}
+    .btn{width:100%}
+    .foot{flex-direction:column;text-align:center}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    [data-enter] .anim,[data-enter] .phone-wrap{opacity:1!important;transform:none!important}
+    .pct .bar span{width:68%!important}
+  }
+</style>
 </head>
-<body>
-  <h1>RefAcademy ⚽📘</h1>
-  <p>Prepara tu examen de árbitro de fútbol</p>
+<body data-enter>
+<a class="skip" href="#funciones">Saltar al contenido</a>
 
-  <div class="btns">
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp">▶ Descargar en Google Play</a>
-    <a class="apple" href="https://apps.apple.com/app/refacademy/id6803867448"> Descargar en App Store</a>
+<header>
+  <nav class="wrap" aria-label="Principal">
+    <a href="#top" class="logo" aria-label="RefAcademy, inicio">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2.5a7.5 7.5 0 016.9 4.6l-2.5 1.8-2.9-2.1V5.6a7.5 7.5 0 01.5-.1zM10 5.7v2.1l-2.9 2.1L4.6 8A7.5 7.5 0 0110 5.7zM4.1 10.8l2.4 1.8-1 3.1h-.6A7.5 7.5 0 014.1 10.8zm3.6 7.4l1-3h5.6l1 3A7.4 7.4 0 0112 19.5a7.4 7.4 0 01-4.3-1.3zm10.9-2.5h-.6l-1-3.1 2.4-1.8a7.5 7.5 0 01-.8 4.9zM12 9l2.6 1.9-1 3.1H10.4l-1-3.1L12 9z"/></svg></span>
+      Ref<span class="oro">Academy</span>
+    </a>
+    <div class="nav-links">
+      <a href="#funciones">Funciones</a>
+      <a href="#compite">Compite</a>
+      <a href="#precios">Precios</a>
+      <a href="#idiomas">Idiomas</a>
+    </div>
+    <a href="#descarga" class="btn">Descargar</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <span class="badge anim d1">⚽ Preparación de árbitros de fútbol</span>
+      <h1 class="anim d2">Aprueba tu examen de <span class="oro">árbitro</span> sin dejarte nada</h1>
+      <p class="sub anim d3">Más de 1.100 preguntas organizadas por las 17 Reglas del IFAB, preparación física con GPS, nutrición y rankings con tus compañeros. Toda tu preparación en una sola app.</p>
+      <div class="stores anim d4" id="descarga">
+        <a class="store" href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener" aria-label="Descargar RefAcademy en el App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 2.98-.76.86-2.02 1.52-3.04 1.44-.14-1.1.42-2.26 1.08-2.98.76-.84 2.08-1.48 3.08-1.44zM20.9 17.1c-.56 1.3-.84 1.88-1.56 3.02-1 1.6-2.42 3.6-4.18 3.6-1.56 0-1.96-1.02-4.06-1-2.1.02-2.54 1.02-4.1 1-1.76-.02-3.1-1.82-4.1-3.42C-.1 17.24-.36 11.76 1.32 9.1c1.18-1.9 3.04-3 4.8-3 1.78 0 2.9 1.02 4.36 1.02 1.42 0 2.28-1.02 4.34-1.02 1.56 0 3.22.86 4.4 2.34-3.86 2.12-3.24 7.64 1.68 8.66z"/></svg>
+          <span class="s-txt"><small>Descárgala en el</small><b>App Store</b></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp" target="_blank" rel="noopener" aria-label="Descargar RefAcademy en Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.6 1.8zM17 15.3l-3.3-3.3L17 8.7l3.9 2.2c1.1.6 1.1 1.7 0 2.3L17 15.3zM13.7 12l3.1-3.1L5.4 2.3c-.4-.2-.8-.3-1.1-.1L13.7 12zM4.3 21.8c.3.1.7.1 1.1-.1l11.4-6.5-3.1-3.1L4.3 21.8z"/></svg>
+          <span class="s-txt"><small>Disponible en</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <p class="nota anim d4"><b>Descarga gratuita</b> · Premium Anual 19,99 €/año</p>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone" role="img" aria-label="Pantalla de la app RefAcademy: una pregunta de test de la Regla 12 con la respuesta correcta marcada y el porcentaje de usuarios que acierta.">
+        <span class="notch" aria-hidden="true"></span>
+        <div class="screen">
+          <div class="app-top"><span>Examen · Regla 12</span><span class="pill">Pregunta 7/20</span></div>
+          <div class="q-rule">Faltas e incorrecciones</div>
+          <div class="q-text">Un defensor detiene con la mano un balón que entraba en su portería. ¿Qué decisión es correcta?</div>
+          <div class="opt"><span class="key">A</span>Tiro libre indirecto y amonestación</div>
+          <div class="opt ok"><span class="key">B</span>Penalti y expulsión por impedir un gol</div>
+          <div class="opt"><span class="key">C</span>Penalti y amonestación</div>
+          <div class="pct">
+            <div class="row"><span>Aciertan esta pregunta</span><b>68%</b></div>
+            <div class="bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</section>
 
-  <small>Redirigiendo a tu tienda…</small>
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>17</b><small>Reglas IFAB</small></div>
+      <div class="stat"><b>1.100+</b><small>Preguntas</small></div>
+      <div class="stat"><b>9</b><small>Idiomas</small></div>
+      <div class="stat"><b>∞</b><small>Tests</small></div>
+      <div class="stat"><b>GPS</b><small>Entrenos</small></div>
+      <div class="stat"><b>iOS · Android</b><small>Disponible</small></div>
+    </div>
+  </div>
+</div>
 
-  <script>
-    (function () {
-      var ua = navigator.userAgent || navigator.vendor || "";
-      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad moderno
-      var isAndroid = /android/i.test(ua);
-      var play = "https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp";
-      var apple = "https://apps.apple.com/app/refacademy/id6803867448";
-      if (isIOS) { window.location.replace(apple); }
-      else if (isAndroid) { window.location.replace(play); }
-      // En ordenador u otros: no redirige, se ven los dos botones.
-    })();
-  </script>
+<!-- FUNCIONES -->
+<section id="funciones">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Todo en una app</p>
+      <h2>Lo que necesitas para aprobar</h2>
+      <p>Teoría, físico y motivación en el mismo sitio, sin saltar entre apuntes, hojas de cálculo y cronómetros.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+        <h3>Teoría por reglas</h3>
+        <p>Más de 1.100 preguntas tipo test organizadas por las 17 Reglas del IFAB. Modo examen aleatorio o repaso regla a regla.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M14 8h4v4"/></svg></div>
+        <h3>% de acierto real</h3>
+        <p>Tras cada pregunta ves qué porcentaje de usuarios la acierta, para detectar las trampas y las reglas que más fallan.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Preparación física</h3>
+        <p>Registra tus entrenos y rutas con GPS, guarda tus marcas y bate tus récords para llegar al físico en forma.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 014 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 014-4z"/><path d="M5 21c1.5-3 4-4 7-4s5.5 1 7 4"/></svg></div>
+        <h3>Nutrición</h3>
+        <p>Control de peso y seguimiento del progreso para preparar la prueba física con cabeza, no a última hora.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 100-6 3 3 0 000 6z"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 10-1-5.8"/><path d="M15 15c3 0 6 2 6 5"/></svg></div>
+        <h3>Compite con amigos</h3>
+        <p>Añade a tus compañeros, sigue su progreso y pelead por el primer puesto en rankings privados por grupo.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Actas arbitrales</h3>
+        <p>Guía de redacción, banco de frases, constructor de expulsiones y supuestos prácticos para dominar el acta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 1: % acierto -->
+<section class="showcase" id="dificiles">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Aprende de las preguntas que todos fallan</h2>
+      <p>Cada pregunta guarda el porcentaje real de aciertos de la comunidad. Así sabes cuáles son las reglas trampa y dejas de perder puntos tontos el día del examen.</p>
+      <ul class="ticklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Dificultad real de cada pregunta, no estimada</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Repaso centrado en tus fallos por regla</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Explicación y regla aplicable en cada respuesta</li>
+      </ul>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone" role="img" aria-label="Pantalla de repaso de RefAcademy mostrando una pregunta con su porcentaje de acierto.">
+        <span class="notch" aria-hidden="true"></span>
+        <div class="screen">
+          <div class="app-top"><span>Repaso · Regla 11</span><span class="pill">Fuera de juego</span></div>
+          <div class="q-rule">Posición de fuera de juego</div>
+          <div class="q-text">¿Está en fuera de juego un atacante que recibe el balón directamente de un saque de banda?</div>
+          <div class="opt"><span class="key">A</span>Sí, si está por delante del balón</div>
+          <div class="opt ok"><span class="key">B</span>No, nunca desde un saque de banda</div>
+          <div class="opt"><span class="key">C</span>Solo si hay un rival por detrás</div>
+          <div class="pct">
+            <div class="row"><span>Aciertan esta pregunta</span><b>68%</b></div>
+            <div class="bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 2: ranking -->
+<section class="showcase rev" id="compite">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Convierte el estudio en una liga con tus compañeros</h2>
+      <p>Añade a los árbitros de tu grupo y comparad progreso en un ranking privado. Un poco de piques sanos para que nadie se descuelgue antes del examen.</p>
+      <ul class="ticklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Rankings privados por grupo o colegio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Seguimiento del progreso de cada compañero</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Retos semanales para mantener el ritmo</li>
+      </ul>
+    </div>
+    <div class="rank" role="img" aria-label="Ranking de la app con cuatro árbitros, el usuario en tercera posición.">
+      <div class="rh"><b>Ranking · Colegio</b><span>Esta semana</span></div>
+      <div class="rrow top"><span class="pos">1</span><span class="av" aria-hidden="true">MA</span><span class="nm">Marc A.</span><span class="sc">942 pts</span></div>
+      <div class="rrow"><span class="pos">2</span><span class="av" aria-hidden="true">LG</span><span class="nm">Laia G.</span><span class="sc">915 pts</span></div>
+      <div class="rrow me"><span class="pos">3</span><span class="av" aria-hidden="true">Tú</span><span class="nm">Tú</span><span class="sc">903 pts</span></div>
+      <div class="rrow"><span class="pos">4</span><span class="av" aria-hidden="true">PR</span><span class="nm">Pau R.</span><span class="sc">870 pts</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- IDIOMAS -->
+<section id="idiomas" class="idiomas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Sin barreras</p>
+      <h2>Estudia en tu idioma</h2>
+      <p>RefAcademy se adapta automáticamente al idioma de tu móvil, con el temario traducido en nueve idiomas.</p>
+    </div>
+    <div class="langs">
+      <span class="lang">Español</span>
+      <span class="lang">Català</span>
+      <span class="lang">English</span>
+      <span class="lang">Français</span>
+      <span class="lang">Italiano</span>
+      <span class="lang">Deutsch</span>
+      <span class="lang">Galego</span>
+      <span class="lang">Euskara</span>
+      <span class="lang">Português</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Precios</p>
+      <h2>Empieza gratis, sube cuando quieras</h2>
+      <p>Prueba la app sin pagar nada y pásate a Premium cuando quieras exprimir toda tu preparación.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div class="tag">Gratis</div>
+        <div class="amt">0 €</div>
+        <div class="per">para siempre</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tests por las 17 Reglas del IFAB</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Porcentaje de acierto de la comunidad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Registro de entrenos con GPS</li>
+        </ul>
+      </div>
+      <div class="price pro">
+        <div class="tag">Premium Anual</div>
+        <div class="amt">19,99 €<small> /año</small></div>
+        <div class="per">menos de 2 € al mes</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Todo lo del plan gratuito</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Tests ilimitados y modo examen completo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Rankings, retos y actas arbitrales</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#F5C400" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Nutrición y control de peso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="inner">
+      <h2>Empieza a prepararte hoy</h2>
+      <p>Descarga RefAcademy gratis y da el primer paso para ser árbitro.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener" aria-label="Descargar RefAcademy en el App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 2.98-.76.86-2.02 1.52-3.04 1.44-.14-1.1.42-2.26 1.08-2.98.76-.84 2.08-1.48 3.08-1.44zM20.9 17.1c-.56 1.3-.84 1.88-1.56 3.02-1 1.6-2.42 3.6-4.18 3.6-1.56 0-1.96-1.02-4.06-1-2.1.02-2.54 1.02-4.1 1-1.76-.02-3.1-1.82-4.1-3.42C-.1 17.24-.36 11.76 1.32 9.1c1.18-1.9 3.04-3 4.8-3 1.78 0 2.9 1.02 4.36 1.02 1.42 0 2.28-1.02 4.34-1.02 1.56 0 3.22.86 4.4 2.34-3.86 2.12-3.24 7.64 1.68 8.66z"/></svg>
+          <span class="s-txt"><small>Descárgala en el</small><b>App Store</b></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp" target="_blank" rel="noopener" aria-label="Descargar RefAcademy en Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.6 1.8zM17 15.3l-3.3-3.3L17 8.7l3.9 2.2c1.1.6 1.1 1.7 0 2.3L17 15.3zM13.7 12l3.1-3.1L5.4 2.3c-.4-.2-.8-.3-1.1-.1L13.7 12zM4.3 21.8c.3.1.7.1 1.1-.1l11.4-6.5-3.1-3.1L4.3 21.8z"/></svg>
+          <span class="s-txt"><small>Disponible en</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo" aria-label="RefAcademy">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 7l2.6 1.9-1 3.1H10.4l-1-3.1L12 9z"/></svg></span>
+      Ref<span class="oro">Academy</span>
+    </a>
+    <div>© 2026 RefAcademy · un producto de <a href="https://ebregis.com" target="_blank" rel="noopener">EBREGIS</a></div>
+    <div class="links">
+      <a href="https://apps.apple.com/app/refacademy/id6803867448" target="_blank" rel="noopener">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp" target="_blank" rel="noopener">Google Play</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Misma función que antes: en móvil redirige a la tienda; en ordenador se ve la landing completa. */
+  (function () {
+    var ua = navigator.userAgent || navigator.vendor || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isAndroid = /android/i.test(ua);
+    var play = "https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp";
+    var apple = "https://apps.apple.com/app/refacademy/id6803867448";
+    if (isIOS) { window.location.replace(apple); }
+    else if (isAndroid) { window.location.replace(play); }
+  })();
+</script>
+
 </body>
 </html>
