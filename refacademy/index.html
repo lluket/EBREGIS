@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descarga RefAcademy</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(120% 120% at 50% 0%, #0f7a3a, #0a5c2c 50%, #063d1d);
+      color:#fff; min-height:100vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; text-align:center; padding:24px; }
+    h1 { font-size:2rem; margin:0 0 6px; }
+    p { color:#cfeedd; margin:0 0 28px; }
+    .btns { display:flex; flex-direction:column; gap:14px; width:100%; max-width:320px; }
+    a.store { display:block; padding:16px 20px; border-radius:14px; font-weight:700;
+      text-decoration:none; font-size:1.05rem; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+    .play { background:#fff; color:#063d1d; }
+    .apple { background:#000; color:#fff; }
+    small { display:block; margin-top:22px; color:#9ec9af; }
+  </style>
+</head>
+<body>
+  <h1>RefAcademy ⚽📘</h1>
+  <p>Prepara tu examen de árbitro de fútbol</p>
+
+  <div class="btns">
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp">▶ Descargar en Google Play</a>
+    <a class="apple" href="https://apps.apple.com/app/refacademy/id6803867448"> Descargar en App Store</a>
+  </div>
+
+  <small>Redirigiendo a tu tienda…</small>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || navigator.vendor || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad moderno
+      var isAndroid = /android/i.test(ua);
+      var play = "https://play.google.com/store/apps/details?id=com.ebregis.refacademyapp";
+      var apple = "https://apps.apple.com/app/refacademy/id6803867448";
+      if (isIOS) { window.location.replace(apple); }
+      else if (isAndroid) { window.location.replace(play); }
+      // En ordenador u otros: no redirige, se ven los dos botones.
+    })();
+  </script>
+</body>
+</html>
