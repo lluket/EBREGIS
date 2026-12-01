@@ -262,7 +262,6 @@
     .prices{grid-template-columns:1fr}
     .stores{flex-direction:column}
     .store{width:100%;justify-content:center}
-    .btn{width:100%}
     .foot{flex-direction:column;text-align:center}
   }
 
@@ -271,6 +270,16 @@
     [data-enter] .anim,[data-enter] .phone-wrap{opacity:1!important;transform:none!important}
     .ring .prog{stroke-dashoffset:90!important}
     .cbar.you i{width:revert!important}
+  }
+
+  .logo .wm{letter-spacing:-.5px}
+  header .btn{width:auto}
+  @media(max-width:440px){
+    nav{height:60px}
+    .logo{font-size:17px;gap:7px}
+    .logo img{width:30px;height:30px}
+    header .btn{padding:9px 15px;font-size:14px}
+    .back{font-size:13px}
   }
 </style>
 </head>
@@ -281,7 +290,7 @@
   <nav class="wrap" aria-label="Principal">
     <a href="#top" class="logo" aria-label="RefAcademy, inicio">
       <img src="logo-mark.png" alt="" width="34" height="34">
-      Ref<span class="oro">Academy</span>
+      <span class="wm">Ref<span class="oro">Academy</span></span>
     </a>
     <div class="nav-links">
       <a href="#funciones">Funciones</a>
@@ -554,7 +563,7 @@
     <div class="foot">
       <a href="#top" class="logo" aria-label="RefAcademy">
         <img src="logo-mark.png" alt="" width="30" height="30">
-        Ref<span class="oro">Academy</span>
+        <span class="wm">Ref<span class="oro">Academy</span></span>
       </a>
       <div>© 2026 RefAcademy · un producto de <a href="https://ebregis.com" target="_blank" rel="noopener">EBREGIS</a></div>
       <div class="links">

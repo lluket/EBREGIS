@@ -49,6 +49,15 @@
   .foot a:hover{color:var(--oro)}
   .foot .links{display:flex;gap:18px;flex-wrap:wrap}
   @media(max-width:560px){.foot{flex-direction:column;text-align:center}}
+
+  .logo .wm{letter-spacing:-.5px}
+  @media(max-width:440px){
+    nav{height:60px}
+    .logo{font-size:17px;gap:7px}
+    .logo img{width:30px;height:30px}
+    header .btn{padding:9px 15px;font-size:14px}
+    .back{font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -56,7 +65,7 @@
 
 <header>
   <nav class="wrap" aria-label="Principal">
-    <a href="../" class="logo" aria-label="RefAcademy, inicio"><img src="../logo-mark.png" alt="" width="34" height="34">Ref<span class="oro">Academy</span></a>
+    <a href="../" class="logo" aria-label="RefAcademy, inicio"><img src="../logo-mark.png" alt="" width="34" height="34"><span class="wm">Ref<span class="oro">Academy</span></span></a>
     <a href="../" class="back">← Volver a RefAcademy</a>
   </nav>
 </header>
@@ -107,7 +116,7 @@
 
 <footer>
   <div class="wrap foot">
-    <a href="../" class="logo" aria-label="RefAcademy"><img src="../logo-mark.png" alt="" width="28" height="28">Ref<span class="oro">Academy</span></a>
+    <a href="../" class="logo" aria-label="RefAcademy"><img src="../logo-mark.png" alt="" width="28" height="28"><span class="wm">Ref<span class="oro">Academy</span></span></a>
     <div>© 2026 EBREGIS, S.L. — RefAcademy</div>
     <div class="links"><a href="../">Inicio</a><a href="../cookies/">Cookies</a><a href="../aviso-legal/">Aviso legal</a></div>
   </div>
